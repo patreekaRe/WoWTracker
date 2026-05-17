@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WoW Weekly Mount Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>WoW Weekly Mount Tracker</h1>
+  <p>Track weekly mount and raid farms. Checkmarks reset every Tuesday.</p>
+
+  <div class="tabs">
+    <button id="presetTabBtn">Mount Database</button>
+    <button id="statsTabBtn">Account Stats</button>
+  </div>
+
+  <!-- PRESET TRACKER -->
+  <section id="presetSection" class="hidden">
+    <h2>Preset Mount Database</h2>
+
+    <div class="forms">
+      <div>
+        <h3>Add Character</h3>
+        <input type="text" id="presetCharacterInput" placeholder="Example: Wonderful">
+        <select id="presetClassSelect">
+          <option value="Mage">Mage</option>
+          <option value="Warrior">Warrior</option>
+          <option value="Druid">Druid</option>
+          <option value="Paladin">Paladin</option>
+          <option value="Hunter">Hunter</option>
+          <option value="Rogue">Rogue</option>
+          <option value="Priest">Priest</option>
+          <option value="Warlock">Warlock</option>
+          <option value="Shaman">Shaman</option>
+          <option value="Monk">Monk</option>
+          <option value="Demon Hunter">Demon Hunter</option>
+          <option value="Death Knight">Death Knight</option>
+          <option value="Evoker">Evoker</option>
+        </select>
+        <button id="addPresetCharacterBtn">Add Character</button>
+      </div>
+
+      <div>
+        <h3>Search / Filter</h3>
+        <input type="text" id="searchInput" placeholder="Search Elegon, ICC, Firelands...">
+
+        <select id="expansionFilter">
+          <option value="All">All Expansions</option>
+          <option value="Classic">Classic</option>
+          <option value="The Burning Crusade">The Burning Crusade</option>
+          <option value="Wrath of the Lich King">Wrath</option>
+          <option value="Cataclysm">Cataclysm</option>
+          <option value="Mists of Pandaria">Mists of Pandaria</option>
+          <option value="Warlords of Draenor">Warlords of Draenor</option>
+          <option value="Legion">Legion</option>
+          <option value="Battle for Azeroth">Battle for Azeroth</option>
+          <option value="Shadowlands">Shadowlands</option>
+        </select>
+
+        <select id="sourceFilter">
+          <option value="All">All Source Types</option>
+          <option value="Raid">Raid</option>
+          <option value="Dungeon">Dungeon</option>
+          <option value="World Boss">World Boss</option>
+          <option value="Rare Spawn">Rare Spawn</option>
+        </select>
+
+        <label class="check-label">
+          <input type="checkbox" id="showCollectedToggle">
+          Show collected mounts
+        </label>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="resetPresetBtn">Reset Checkboxes</button>
+      <button id="exportBtn">Export Save</button>
+      <button id="importBtn">Import Save</button>
+      <button id="clearPresetBtn" class="danger">Clear Preset Characters</button>
+    </div>
+
+    <textarea id="saveBox" placeholder="Exported save data will appear here. Paste save data here to import."></textarea>
+
+    <div id="presetProgress"></div>
+    <div id="presetTrackerArea"></div>
+  </section>
+
+  <!-- STATS -->
+  <section id="statsSection" class="hidden">
+    <h2>Account-Wide Stats</h2>
+    <div id="statsArea"></div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

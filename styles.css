@@ -1,0 +1,254 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1350px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  color: #ffd36b;
+}
+
+p {
+  text-align: center;
+  color: #ccc;
+}
+
+h2,
+h3 {
+  color: #ffd36b;
+}
+
+.tabs,
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.tabs button,
+.buttons button {
+  flex: 1;
+}
+
+button {
+  padding: 10px 15px;
+  background: #7b2cff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #9b5cff;
+}
+
+.active-tab {
+  background: #ffd36b;
+  color: #111;
+  font-weight: bold;
+}
+
+.danger {
+  background: #b82929;
+}
+
+.danger:hover {
+  background: #d13a3a;
+}
+
+.hidden {
+  display: none;
+}
+
+.forms {
+  display: flex;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.forms div {
+  background: #1c1c1c;
+  padding: 15px;
+  border-radius: 10px;
+  flex: 1;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+.check-label {
+  display: block;
+  color: #ccc;
+}
+
+.check-label input {
+  width: auto;
+  margin-right: 8px;
+}
+
+.progress-box,
+.stat-card {
+  background: #1c1c1c;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.progress-bar {
+  background: #333;
+  height: 18px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  background: #ffd36b;
+  height: 100%;
+  width: 0%;
+}
+
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1c1c1c;
+  min-width: 1000px;
+  margin-bottom: 25px;
+}
+
+th,
+td {
+  border: 1px solid #444;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #333;
+  color: #ffd36b;
+}
+
+td:first-child {
+  font-weight: bold;
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: #1c1c1c;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.3);
+}
+
+.delete-btn,
+.collect-btn {
+  background: #444;
+  padding: 5px 8px;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.delete-btn:hover,
+.collect-btn:hover {
+  background: #666;
+}
+
+.collected-btn {
+  background: #2f8f46;
+}
+
+.empty-message {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  color: #ccc;
+}
+
+.expansion-title {
+  background: #222;
+  color: #ffd36b;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.farm-info {
+  font-size: 12px;
+  color: #ccc;
+}
+
+.farm-info a {
+  color: #ffd36b;
+  text-decoration: none;
+}
+
+.tag-row {
+  margin-top: 5px;
+}
+
+.tag {
+  display: inline-block;
+  background: #333;
+  color: #ddd;
+  padding: 3px 6px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin: 2px;
+}
+
+.class-icon {
+  font-size: 18px;
+  margin-right: 6px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.stat-card strong {
+  display: block;
+  color: #ffd36b;
+  font-size: 24px;
+}
+
+@media (max-width: 800px) {
+  .forms,
+  .buttons,
+  .tabs,
+  .stat-grid {
+    flex-direction: column;
+    display: flex;
+  }
+}
