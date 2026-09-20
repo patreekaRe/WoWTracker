@@ -907,7 +907,7 @@ function toggleCollected(farmId) {
 
 /* ---- Sample data (for visitors who just want to look around) ---- */
 
-function loadSampleData() {
+function loadSampleData(quiet) {
   const sample = [
     ["Wonderful", "Mage"],
     ["Ironhide", "Warrior"],
@@ -931,7 +931,7 @@ function loadSampleData() {
 
   saveState();
   renderAll();
-  showToast("Sample data loaded. Use \"Delete all data\" under Backup when you're done.");
+  if (quiet !== true) showToast("Sample data loaded. Use \"Delete all data\" under Backup when you're done.");
 }
 
 /* ---- Filters ---- */
@@ -1109,7 +1109,7 @@ setInterval(checkReset, 30 * 1000);
 const clearedOnLoad = applyWeeklyReset(Date.now());
 
 // Visiting index.html?demo fills an empty tracker with sample data (used for screenshots).
-if (new URLSearchParams(location.search).has("demo") && characterCount() === 0) loadSampleData();
+if (new URLSearchParams(location.search).has("demo") && characterCount() === 0) loadSampleData(true);
 
 saveState(); // also converts an old-format save the first time
 showTab(location.hash === "#stats" ? "stats" : state.tab, false); // #stats links straight to the stats tab
