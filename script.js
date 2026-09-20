@@ -763,7 +763,20 @@ function renderStats() {
 function renderAll() {
   // The page rebuilds its lists on every change. Remember which control had focus
   // (each has a data-fk "focus key") and give it focus again afterwards.
-  const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fk : null;
+  const active = document.activeElement;
+  const focusKey = active && active.dataset ? active.dataset.fk : null;
+
+  // If the focused control is about to disappear (a collected mount, a removed
+  // character), plan to focus the same kind of control on the neighbouring item.
+  let fallbackKey = null;
+  const wasInList = Boolean(focusKey && active.closest("#farmList"));
+  const wasInRoster = Boolean(focusKey && active.closest("#roster"));
+  if (focusKey) {
+    const item = active.closest("li");
+    const neighbour = item && (item.nextElementSibling || item.previousElementSibling);
+    const control = neighbour && neighbour.querySelector('[data-fk^="' + focusKey.split(":")[0] + ':"]');
+    if (control) fallbackKey = control.dataset.fk;
+  }
 
   renderResetBanner();
   renderRoster();
@@ -772,8 +785,11 @@ function renderAll() {
   renderStats();
 
   if (focusKey) {
-    const target = document.querySelector('[data-fk="' + CSS.escape(focusKey) + '"]');
+    const find = (key) => document.querySelector('[data-fk="' + CSS.escape(key) + '"]');
+    const target = find(focusKey) || (fallbackKey && find(fallbackKey));
     if (target) target.focus();
+    else if (wasInList) $("#farmList").focus();
+    else if (wasInRoster) $("#charName").focus();
   }
 }
 
